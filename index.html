@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для моей любимой ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(-45deg, #ff758c, #ff7eb3, #ff4d6d, #ffc2d1);
+    background-size: 400% 400%;
+    animation: gradient 12s ease infinite;
+    overflow: hidden;
+    text-align: center;
+    color: white;
+}
+
+@keyframes gradient {
+    0% {background-position:0% 50%;}
+    50% {background-position:100% 50%;}
+    100% {background-position:0% 50%;}
+}
+
+.container {
+    padding: 40px 20px;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 60px;
+}
+
+.typing {
+    font-size: 20px;
+    max-width: 600px;
+    margin: 20px auto;
+    min-height: 60px;
+}
+
+button {
+    margin: 10px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.main-btn { background: white; color: #ff4d6d; }
+.secondary-btn { background: #ff4d6d; color: white; }
+
+button:hover { transform: scale(1.05); }
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+</style>
+</head>
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+    <h1>Моей самой красивой 💖</h1>
+    <div class="typing" id="text"></div>
+
+    <div>Ты меня любишь? 😏</div>
+    <button class="main-btn" onclick="yesLove()">Да 💕</button>
+    <button id="noBtn" class="secondary-btn">Нет 😅</button>
+</div>
+
+<script>
+// Печатающийся текст
+const text = "Ты — самое лучшее, что случилось в моей жизни. Я счастлив, что ты рядом ❤️";
+let i = 0;
+function typeWriter(){
+    if(i < text.length){
+        document.getElementById("text").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 40);
+    }
+}
+typeWriter();
+
+// Убегающая кнопка
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+    noBtn.style.position = "absolute";
+    noBtn.style.left = Math.random()*80 + "%";
+    noBtn.style.top = Math.random()*80 + "%";
+});
+
+// 🎆 ФЕЙЕРВЕРК
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+function createFirework(){
+    for(let i=0;i<100;i++){
+        particles.push({
+            x: canvas.width/2,
+            y: canvas.height/2,
+            radius: Math.random()*3+1,
+            color: `hsl(${Math.random()*360},100%,50%)`,
+            speedX: (Math.random()-0.5)*6,
+            speedY: (Math.random()-0.5)*6,
+            life: 100
+        });
+    }
+}
+
+function animate(){
+    ctx.fillStyle = "rgba(0,0,0,0.1)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach((p,index)=>{
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+        p.x += p.speedX;
+        p.y += p.speedY;
+        p.life--;
+        if(p.life<=0){
+            particles.splice(index,1);
+        }
+    });
+
+    requestAnimationFrame(animate);
+}
+animate();
+
+function yesLove(){
+    alert("Я так и знал 😍❤️");
+    createFirework();
+}
+</script>
+
+</body>
+</html>
